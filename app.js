@@ -39,7 +39,7 @@ addEventListener('scroll', () => { if (!scheduled) { scheduled = true; requestAn
 addEventListener('resize', updateProgress);
 updateProgress();
 const observer = new IntersectionObserver(entries => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }); }, { threshold: 0 });
-document.querySelectorAll('.chapter,.project,.system-art,.teaching h2').forEach(element => { element.classList.add('reveal'); observer.observe(element); });
+document.querySelectorAll('.chapter,.project,.system-art').forEach(element => { element.classList.add('reveal'); observer.observe(element); });
 document.querySelector('#year').textContent = new Date().getFullYear();
 
 // Stop character animations while the introduction is outside the viewport.
