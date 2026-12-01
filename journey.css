@@ -46,3 +46,14 @@ html[data-theme=dark] .cap-final,html[data-theme=dark] .cap-intro{background:non
 html[data-theme=dark] .j-header #language,html[data-theme=dark] #theme{background:#161b3a;color:var(--ink);border-color:#2c3150}
 @media(max-width:760px){.cap-intro{top:auto;bottom:6vh;transform:none;max-width:none}}
 @media(max-width:760px){.j-header{gap:8px;flex-wrap:nowrap}.j-header .logo{font-size:16px}.j-classic{font-size:11px;white-space:nowrap}.j-header #language{padding:7px 10px;font-size:11px}#theme{width:32px;height:32px;font-size:14px}}
+
+/* Captions now carry the same content as the classic site */
+.j-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.j-chips span{font-size:12px;line-height:1.4;border:1px solid var(--line);background:color-mix(in srgb,var(--paper) 70%,transparent);border-radius:20px;padding:5px 11px;color:var(--ink)}
+.j-links{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+.cap-center .j-links,.cap-final .j-links{justify-content:center}
+.j-note{font-size:14px;line-height:1.6;color:var(--muted);margin:6px 0 0}
+.j-contact{margin:10px 0 4px;font-size:15px}
+.j-contact a{border-bottom:1px solid currentColor;padding-bottom:2px}
+html[lang=ar] .j-chips span{font-size:13px}
+.cap-final{bottom:3vh}.cap-final h2{font-size:clamp(26px,2.8vw,40px);margin:6px 0}.cap-final .email{font-size:clamp(15px,1.6vw,20px)}

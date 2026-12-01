@@ -306,6 +306,17 @@ function start() {
         animated.push({ update: u => { const k = ease(range(u, u0, u1)); cards.forEach(c => { c.position.lerpVectors(c.userData.from, c.userData.home, k); c.rotation.z = c.userData.rot * (1 - k); }); } });
   }
 
+  // ── 07 · Always learning: certificate frames beside the teaching scene ───────
+  [[1, 2.3, 2.6, -99], [2, 2.5, 1.6, -102.5], [4, 2.2, 3.1, -106]].forEach(([n, x, y, z], i) => {
+    const g = face(station(x, y, z), 1);
+    const W = 1.7, H = W * 1408 / 1920;
+    const tex = loader.load('assets/certs/cert-' + n + '.webp'); tex.colorSpace = THREE.SRGBColorSpace;
+    g.add(new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide })));
+    g.add(ink([rect(W + .12, H + .12)], INK, 2));
+    const u0 = uAtZ(z + 8), u1 = uAtZ(z + 3);
+    animated.push({ update: (u, t) => { const k = ease(range(u, u0, u1)); g.scale.setScalar(.4 + .6 * k); g.rotation.z = (1 - k) * .4 * (i % 2 ? 1 : -1); g.position.y = y + Math.sin(t * .8 + i) * .05; } });
+  });
+
   // ── Finale: the whole line re-forms as a one-line portrait ───────────────────
   // The outline is traced from Sara's own drawing (image pixels, left 700px of 1300×867).
   const FACE_Z = -138, FACE_Y = ART_Y;
@@ -323,7 +334,7 @@ function start() {
   const endArt = makeArt(FACE_Z - .03); endArt.material.opacity = 0;
   const FACE_CX = ART_CX;
   const morphArr = new Float32Array(N * 3);
-  const finaleCam = V(FACE_CX, FACE_Y - 2.6, FACE_Z + 25);
+  const finaleCam = V(FACE_CX, FACE_Y - 3.6, FACE_Z + 26);
 
   // ── Scroll → progress, smoothed ─────────────────────────────────────────────
   const spacer = document.querySelector('.j-scroll');
@@ -396,7 +407,7 @@ function start() {
       mainGeo.setPositions(morphArr); morphed = true;
       const end = travelCam(1);
       camera.position.lerpVectors(end.pos, finaleCam, kf);
-      tmpLook.lerpVectors(end.look, V(FACE_CX, FACE_Y - 3.4, FACE_Z), kf);
+      tmpLook.lerpVectors(end.look, V(FACE_CX, FACE_Y - 4.6, FACE_Z), kf);
       scene.fog.near = 14 + kf * 30; scene.fog.far = 42 + kf * 60;
     }
     mainGeo.instanceCount = N - 1;
