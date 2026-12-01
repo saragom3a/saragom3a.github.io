@@ -528,3 +528,21 @@ html[dir=rtl] body,html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3,html[dir=r
 html[dir=rtl] h1,html[dir=rtl] h2{font-weight:600}
 html[dir=rtl] h3,html[dir=rtl] h4{font-weight:600}
 html[dir=rtl] .handnote{font-style:normal;font-weight:500}
+
+/* Certificates (learning) before teaching */
+.certs{max-width:1080px;margin:46px auto 0;text-align:start}
+.certs>p{font-size:15px;color:var(--muted);margin:0 0 22px;max-width:none}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cert{display:flex;flex-direction:column;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 20px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.cert:hover{border-color:var(--pen);transform:translateY(-3px);box-shadow:0 12px 28px #4b3a7822}
+.cert-kind{font-size:11px;letter-spacing:1.4px;font-weight:700;color:var(--pen)}
+.cert h4{font-size:16px;line-height:1.45;margin:0;color:var(--ink);font-weight:600}
+.cert-topic{align-self:flex-start;font-size:12px;background:var(--paper-2);border-radius:20px;padding:3px 10px;color:var(--muted)}
+.cert-verify{margin-top:auto;font-size:13px;color:var(--pen);font-weight:600}
+.cert-more{font-size:13px!important;line-height:1.8;margin-top:16px!important;color:var(--muted)}
+.cert-more b{color:var(--ink)}
+.teach-title{max-width:1080px;margin:56px auto 0;text-align:start}
+html[lang=ar] .cert-kind{letter-spacing:0;font-size:12px}
+@media(max-width:900px){.cert-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.cert-grid{grid-template-columns:1fr}}
+.cert-img{display:block;width:calc(100% + 40px);margin:-18px -20px 6px;height:auto;aspect-ratio:1920/1408;object-fit:cover;border-radius:10px 10px 0 0;border-bottom:1px solid var(--line);background:var(--paper-2)}
