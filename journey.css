@@ -1,0 +1,48 @@
+/* 3D journey page — canvas fixed behind, captions fixed on top, a tall spacer drives the scroll */
+body.journey{background:var(--paper);overflow-x:hidden}
+.j-header{position:fixed;inset:0 0 auto 0;height:76px;display:flex;align-items:center;gap:24px;padding:0 6%;background:linear-gradient(var(--paper) 55%,transparent);border:0;z-index:5}
+.j-header .logo{margin-inline-end:auto}
+.j-classic{font-size:13px;border-bottom:1px solid;padding-bottom:3px}
+.j-header #language{border:1px solid var(--line);border-radius:30px;background:var(--paper);padding:9px 14px;font-size:12px}
+#stage{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0}
+.j-scroll{height:1500vh}
+.j-progress{position:fixed;left:0;right:0;bottom:0;height:3px;z-index:5;background:transparent}
+.j-progress i{display:block;height:100%;width:100%;background:var(--pen);transform-origin:0 50%;transform:scaleX(0)}
+html[dir=rtl] .j-progress i{transform-origin:100% 50%}
+.captions{position:fixed;inset:0;z-index:2;pointer-events:none}
+.cap{position:absolute;left:6%;bottom:12vh;max-width:min(520px,88vw);opacity:0;transition:none;background:color-mix(in srgb,var(--paper) 82%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:20px 24px;border-radius:4px}
+.cap.on{pointer-events:auto}
+.cap h1{font-size:clamp(34px,4.2vw,62px);margin:14px 0}
+.cap h2{font-size:clamp(28px,3.4vw,52px);margin:10px 0 6px}
+.cap .year{font-size:12px;letter-spacing:1.5px;color:var(--pen);font-weight:600}
+.cap .text-link{display:inline-block;margin:12px 0 0}
+.cap-right{left:auto;right:6%}
+.cap-center{left:50%;bottom:auto;top:18vh;transform:translateX(-50%);text-align:center}
+.cap-intro{top:50%;bottom:auto;transform:translateY(-50%);max-width:min(560px,42vw);background:color-mix(in srgb,var(--paper) 90%,transparent)}
+.j-hint{font-size:13px;margin:0;color:var(--muted)}
+.cap-final{left:50%;bottom:6vh;text-align:center;transform:translateX(-50%);background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.cap-final .email{display:block;border-bottom:0;font-size:clamp(16px,2vw,24px);padding:6px 0;color:var(--ink)}
+.j-reveal{font:italic 20px Georgia,serif;color:var(--pen);margin:0}
+html[dir=rtl] .cap{left:auto;right:6%}
+html[dir=rtl] .cap-right{right:auto;left:6%}
+html[dir=rtl] .cap-center,html[dir=rtl] .cap-final{right:auto;left:50%}
+html[dir=rtl] .j-reveal{font-family:'Playpen Sans Arabic',Tahoma,serif;font-style:normal}
+.j-static-note{display:none}
+/* Reduced motion / no WebGL: the captions become a simple readable page */
+body.j-static #stage,body.j-static .j-scroll,body.j-static .j-progress{display:none}
+body.j-static .captions{position:static;padding:110px 6% 60px;display:grid;gap:28px}
+body.j-static .cap{position:static;opacity:1;transform:none;max-width:700px;background:none;backdrop-filter:none;padding:0;pointer-events:auto}
+body.j-static .j-static-note{display:block;margin:0 6% 60px;font-size:13px}
+@media(max-width:760px){.j-header{height:64px;padding:0 5%;gap:14px}.cap,.cap-right{left:5%;right:5%;bottom:5vh;max-width:none;padding:16px 18px}.cap-center{top:auto;bottom:5vh;left:5%;right:5%;transform:none}.cap-final{left:5%;right:5%;transform:none}html[dir=rtl] .cap,html[dir=rtl] .cap-right,html[dir=rtl] .cap-center,html[dir=rtl] .cap-final{left:5%;right:5%}.cap h2{font-size:26px}}
+
+/* Night (option 5): chalk on navy */
+html[data-theme=dark]{--paper:#0f1226;--ink:#f1eee6;--muted:#b9bccf;--line:#2c3150;--pen:#b7a8ee;--orange:#b7a8ee;--navy:#b7a8ee;color-scheme:dark}
+html[data-theme=dark] body.journey{background:#0f1226;color:var(--ink)}
+html[data-theme=dark] .cap{background:color-mix(in srgb,#0f1226 72%,transparent)}
+html[data-theme=dark] .cap-final,html[data-theme=dark] .cap-intro{background:none}
+.j-header{background:none}
+.cap-intro{background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+#theme{border:1px solid var(--line);border-radius:50%;width:38px;height:38px;background:color-mix(in srgb,var(--paper) 80%,transparent);font-size:16px;line-height:1;display:grid;place-items:center;padding:0;color:var(--ink)}
+html[data-theme=dark] .j-header #language,html[data-theme=dark] #theme{background:#161b3a;color:var(--ink);border-color:#2c3150}
+@media(max-width:760px){.cap-intro{top:auto;bottom:6vh;transform:none;max-width:none}}
+@media(max-width:760px){.j-header{gap:8px;flex-wrap:nowrap}.j-header .logo{font-size:16px}.j-classic{font-size:11px;white-space:nowrap}.j-header #language{padding:7px 10px;font-size:11px}#theme{width:32px;height:32px;font-size:14px}}
