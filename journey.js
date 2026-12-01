@@ -334,7 +334,18 @@ function start() {
   const endArt = makeArt(FACE_Z - .03); endArt.material.opacity = 0;
   const FACE_CX = ART_CX;
   const morphArr = new Float32Array(N * 3);
-  const finaleCam = V(FACE_CX, FACE_Y - 3.6, FACE_Z + 26);
+  // Closing shot: the drawing fills the top part of the screen, the text owns the bottom.
+  const finaleShot = () => {
+    const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), a = camera.aspect, SIL = 8.7, cy = FACE_Y - .15;
+    const topGap0 = innerWidth < 760 ? .11 : .07;
+    const capEl = document.querySelector('.cap-final');
+    const capTop = capEl ? capEl.getBoundingClientRect().top / innerHeight : .55;
+    const share = Math.max(.22, Math.min(innerWidth < 760 ? .4 : .46, capTop - topGap0 - .03)); // never reach the text
+    const d = Math.max(SIL / (share * 2 * tan), ART_W / (.85 * 2 * tan * a));
+    const vis = 2 * d * tan, topGap = innerWidth < 760 ? .11 : .07;
+    const y = cy - (.5 - topGap - (SIL / vis) / 2) * vis;   // put the drawing just under the header
+    return { pos: V(FACE_CX, y, FACE_Z + d), look: V(FACE_CX, y, FACE_Z) };
+  };
 
   // ── Scroll → progress, smoothed ─────────────────────────────────────────────
   const spacer = document.querySelector('.j-scroll');
@@ -406,8 +417,9 @@ function start() {
       for (let i = 0; i < N * 3; i++) morphArr[i] = journeyArr[i] + (faceArr[i] - journeyArr[i]) * kf;
       mainGeo.setPositions(morphArr); morphed = true;
       const end = travelCam(1);
-      camera.position.lerpVectors(end.pos, finaleCam, kf);
-      tmpLook.lerpVectors(end.look, V(FACE_CX, FACE_Y - 4.6, FACE_Z), kf);
+      const fs_ = finaleShot();
+      camera.position.lerpVectors(end.pos, fs_.pos, kf);
+      tmpLook.lerpVectors(end.look, fs_.look, kf);
       scene.fog.near = 14 + kf * 30; scene.fog.far = 42 + kf * 60;
     }
     mainGeo.instanceCount = N - 1;

@@ -1,4 +1,9 @@
 const arabic = {
+  "Let’s talk — pick whatever is easiest for you.": "نتكلم؟ اختار الطريقة الأسهل ليك.",
+  "Email me": "ابعتلي إيميل",
+  "My CV": "سيرتي الذاتية",
+  "Want every detail?": "عايز التفاصيل كاملة؟",
+  "Explore the full portfolio": "كمّل في البورتفوليو الكامل",
   "How I use AI ↗": "إزاي بستخدم الذكاء الاصطناعي ↗",
   "Government DGA rebuild · 1,793 screens": "إعادة بناء حكومية على كود المنصات · 1,793 شاشة",
   "Enterprise agentic-AI platform": "منصة وكلاء ذكاء اصطناعي للمؤسسات",
