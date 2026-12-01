@@ -105,7 +105,7 @@ function start() {
   function station(x, y, z) { const g = new THREE.Group(); g.position.set(x, y, z); scene.add(g); shadowAt(x, z); return g; }
 
   // ── Depth ─────────────────────────────────────────────────────────────────────
-  const dotTex = plus => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.strokeStyle = '#fff'; if (plus) { g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(32, 12); g.lineTo(32, 52); g.moveTo(12, 32); g.lineTo(52, 32); g.stroke(); } else { g.beginPath(); g.arc(32, 32, 22, 0, 7); g.fill(); } return new THREE.CanvasTexture(c); };
+  const dotTex = plus => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.strokeStyle = '#fff'; if (plus) { g.lineWidth = 7; g.beginPath(); g.arc(32, 32, 20, 0, Math.PI * 2); g.stroke(); } else { g.beginPath(); g.arc(32, 32, 22, 0, 7); g.fill(); } return new THREE.CanvasTexture(c); };
   { // option 1 — an endless dotted "graph paper" floor fading to the horizon
     const pts = []; for (let x = -28; x <= 28; x += 1.2) for (let z = 16; z >= -150; z -= 1.2) pts.push(x, FLOOR, z);
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));

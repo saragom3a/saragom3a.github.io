@@ -26,7 +26,7 @@ html[dir=rtl] .j-progress i{transform-origin:100% 50%}
 html[dir=rtl] .cap{left:auto;right:6%}
 html[dir=rtl] .cap-right{right:auto;left:6%}
 html[dir=rtl] .cap-center,html[dir=rtl] .cap-final{right:auto;left:50%}
-html[dir=rtl] .j-reveal{font-family:'Playpen Sans Arabic',Tahoma,serif;font-style:normal}
+html[dir=rtl] .j-reveal{font-family:'IBM Plex Sans Arabic',Tahoma,serif;font-style:normal}
 .j-static-note{display:none}
 /* Reduced motion / no WebGL: the captions become a simple readable page */
 body.j-static #stage,body.j-static .j-scroll,body.j-static .j-progress{display:none}

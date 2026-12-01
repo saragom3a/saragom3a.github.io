@@ -70,7 +70,7 @@
 
 html[lang=ar] .cs-hero h1,html[lang=ar] .cs-section h2{letter-spacing:0;line-height:1.4}
 html[lang=ar] .cs-kicker,html[lang=ar] .cs-meta dt,html[lang=ar] .cs-callout b,html[lang=ar] .cs-finding b{letter-spacing:0}
-html[lang=ar] .cs-dark blockquote{font-family:'Playpen Sans Arabic',Tahoma,serif;font-style:normal}
+html[lang=ar] .cs-dark blockquote{font-family:'IBM Plex Sans Arabic',Tahoma,serif;font-style:normal}
 
 @media(max-width:900px){.cs-meta{grid-template-columns:repeat(2,1fr)}.cs-meta div:nth-child(3){border-inline-start:0;padding-inline-start:0}.cs-insights{grid-template-columns:repeat(2,1fr)}.cs-two{grid-template-columns:1fr;gap:10px}}
 @media(max-width:640px){.cs-hero{padding-top:40px}.cs-section{padding:64px 0!important}.cs-insights,.cs-hmw,.cs-steps{grid-template-columns:1fr}.cs-meta{grid-template-columns:1fr}.cs-meta div+div{border-inline-start:0;padding-inline-start:0;border-top:1px solid var(--line)}}

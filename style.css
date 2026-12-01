@@ -20,7 +20,7 @@ body.paused .character-motion,body.paused .character-art{transform:none}body.pau
 @media(prefers-reduced-motion:reduce){.character-motion,.character-art{transform:none!important}.eye-blink,.pencil-trace{opacity:0!important}}
 @media(max-width:760px){.character-motion{width:100%;max-width:440px}}
 #language{border:1px solid var(--ink);border-radius:30px;padding:9px 14px;background:transparent;white-space:nowrap;font-size:12px}
-html[dir=rtl] body{font-family:'Playpen Sans Arabic',Tahoma,serif}html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{letter-spacing:0;line-height:1.45}html[dir=rtl] em,html[dir=rtl] .handnote{font-family:'Playpen Sans Arabic',Tahoma,serif;font-style:normal}html[dir=rtl] .eyebrow,html[dir=rtl] small,html[dir=rtl] .portrait-label{letter-spacing:0;line-height:1.8}html[dir=rtl] nav{margin-left:0;margin-right:auto}html[dir=rtl] .project{text-align:right}html[dir=rtl] .text-link{margin-left:0;margin-right:20px}html[dir=rtl] .underline{left:auto;right:0}html[dir=rtl] .chapter>div{padding-left:0;padding-right:35px}html[dir=rtl] .story-line{left:auto;right:23%}html[dir=rtl] .doodle{left:auto;right:calc(23% + 16px)}.logo,.email,.token,.year,.browser-bar,.original-presentation,.character-motion{direction:ltr}.logo{white-space:nowrap}html[dir=rtl] .next-project .text-link{margin-right:0}
+html[dir=rtl] body{font-family:'IBM Plex Sans Arabic',Tahoma,serif}html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{letter-spacing:0;line-height:1.45}html[dir=rtl] em,html[dir=rtl] .handnote{font-family:'IBM Plex Sans Arabic',Tahoma,serif;font-style:normal}html[dir=rtl] .eyebrow,html[dir=rtl] small,html[dir=rtl] .portrait-label{letter-spacing:0;line-height:1.8}html[dir=rtl] nav{margin-left:0;margin-right:auto}html[dir=rtl] .project{text-align:right}html[dir=rtl] .text-link{margin-left:0;margin-right:20px}html[dir=rtl] .underline{left:auto;right:0}html[dir=rtl] .chapter>div{padding-left:0;padding-right:35px}html[dir=rtl] .story-line{left:auto;right:23%}html[dir=rtl] .doodle{left:auto;right:calc(23% + 16px)}.logo,.email,.token,.year,.browser-bar,.original-presentation,.character-motion{direction:ltr}.logo{white-space:nowrap}html[dir=rtl] .next-project .text-link{margin-right:0}
 @media(max-width:760px){header{flex-wrap:wrap;height:auto;min-height:88px;padding-top:12px;padding-bottom:12px;gap:10px}header nav{gap:12px}#motion,#language{font-size:10px;padding:7px 10px}html[dir=rtl] .chapter{padding-left:0;padding-right:60px}html[dir=rtl] .chapter>div{padding-right:0}html[dir=rtl] .story-line,html[dir=rtl] .doodle{right:0}html[dir=rtl] h1{font-size:42px}html[dir=rtl] .section-top{gap:15px}}
 /* Lightweight tool badges surround the character without covering her face. */
 .character-motion{position:relative;margin-top:48px;margin-bottom:35px}
@@ -36,7 +36,7 @@ html[lang=ar] .intro,html[lang=ar] .chapter p,html[lang=ar] .section-intro,html[
 html[lang=ar] nav,html[lang=ar] .button,html[lang=ar] .text-link,html[lang=ar] #motion,html[lang=ar] .contact-links{font-size:17px}
 html[lang=ar] .eyebrow,html[lang=ar] .chapter small,html[lang=ar] .portrait-label,html[lang=ar] .hero-bottom,html[lang=ar] .tags span,html[lang=ar] .project>p,html[lang=ar] footer,html[lang=ar] .presentation-note{font-size:15px;letter-spacing:0}
 html[lang=ar] .project-caption span{font-size:14px;letter-spacing:0}html[lang=ar] .project-caption h3{font-size:26px}html[lang=ar] .handnote{font-size:23px;line-height:1.8}
-html[lang=ar] .logo,html[lang=ar] .email,html[lang=ar] .year{font-family:'DM Sans',Arial,sans-serif}#language[lang=ar]{font-family:'Playpen Sans Arabic',Tahoma,serif;font-size:18px}
+html[lang=ar] .logo,html[lang=ar] .email,html[lang=ar] .year{font-family:'DM Sans',Arial,sans-serif}#language[lang=ar]{font-family:'IBM Plex Sans Arabic',Tahoma,serif;font-size:18px}
 @media(max-width:760px){html[lang=ar] nav,html[lang=ar] #motion{font-size:14px}html[lang=ar] .hero .eyebrow{font-size:14px}html[lang=ar] .section-top .handnote{font-size:18px}html[lang=ar] h1{font-size:43px;line-height:1.55}html[lang=ar] .hero-bottom{font-size:13px}}
 html[lang=ar] .hero-second-break{display:none}
 html[lang=ar] .hero h1{white-space:nowrap;font-size:clamp(42px,5.5vw,82px);line-height:1.6}
@@ -522,3 +522,9 @@ html[lang=ar] .section-top>.eyebrow,html[lang=ar] section:not(.hero)>.eyebrow{fo
 .work-group-title+p{font-size:15px;color:var(--muted);margin-top:0}
 html[lang=ar] .work-group-title{font-size:clamp(24px,2.4vw,30px)}
 @media(max-width:760px){.section-top>.eyebrow,section:not(.hero)>.eyebrow{font-size:13px;padding:8px 14px}html[lang=ar] .section-top>.eyebrow,html[lang=ar] section:not(.hero)>.eyebrow{font-size:15px}.section-top{flex-wrap:wrap;gap:10px}}
+
+/* Arabic typography: IBM Plex Sans Arabic — whole site */
+html[dir=rtl] body,html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3,html[dir=rtl] h4,html[dir=rtl] em,html[dir=rtl] .handnote,html[dir=rtl] .eyebrow,html[dir=rtl] button,html[dir=rtl] input,html[dir=rtl] textarea{font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif}
+html[dir=rtl] h1,html[dir=rtl] h2{font-weight:600}
+html[dir=rtl] h3,html[dir=rtl] h4{font-weight:600}
+html[dir=rtl] .handnote{font-style:normal;font-weight:500}
