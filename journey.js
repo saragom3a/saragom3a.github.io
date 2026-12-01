@@ -83,7 +83,7 @@ function start() {
   const pen = V(...pxAt(490, 795, 0));
 
   // ── The journey line ─────────────────────────────────────────────────────────
-  const ctrl = [[pen.x, pen.y, pen.z], [pen.x + .8, pen.y + 1.6, -2.5], [-.3, 1.9, -5], [0, 2, -7.5], [-.6, 2, -11], [.5, 2.1, -15], [-.4, 2, -19], [0, 2, -23], [0, 2, -27], [.2, 2, -31], [-.2, 2, -35], [.2, 2, -39], [0, 2, -43], [.6, 2.1, -47], [-.5, 2, -51], [0, 2, -55], [0, 2, -58], [0, 2, -62], [0, 2, -66], [.8, 2.3, -70], [-.8, 1.8, -74], [0, 2, -78], [.6, 2.2, -82], [-.4, 2, -86], [0, 2, -90], [.5, 2.4, -94], [0, 2, -98], [0, 2.3, -102]].map(p => V(...p));
+  const ctrl = [[pen.x, pen.y, pen.z], [pen.x + .8, pen.y + 1.6, -2.5], [-.3, 1.9, -5], [0, 2, -7.5], [-.6, 2, -11], [.5, 2.1, -15], [-.4, 2, -19], [0, 2, -23], [0, 2, -27], [.2, 2, -31], [-.2, 2, -35], [.2, 2, -39], [0, 2, -43], [.6, 2.1, -47], [-.5, 2, -51], [0, 2, -55], [0, 2, -58], [0, 2, -62], [0, 2, -66], [.8, 2.3, -70], [-.8, 1.8, -74], [0, 2, -78], [.6, 2.2, -82], [-.4, 2, -86], [0, 2, -90], [.5, 2.4, -94], [0, 2, -98], [.4, 2.2, -102], [-.3, 2, -106], [0, 2.3, -111]].map(p => V(...p));
   const curve = new THREE.CatmullRomCurve3(ctrl, false, 'centripetal');
   const N = 900;
   const journeyPts = curve.getSpacedPoints(N - 1);
@@ -159,7 +159,7 @@ function start() {
   // ── 02 · Selected work: a corridor of real project screens ────────────────────
   const shots = ['ninja-01', 'thmanyah-01', 'home-page', 'osimah', 'innovation', 'employee-hub'];
   shots.forEach((name, i) => {
-    const x = i % 2 ? 2.1 : -2.1, z = -28 - i * 3.5;
+    const x = i % 2 ? 2.1 : -2.1, z = -60 - i * 3.5;
     const g = station(x, 2.2, z);
     const W = 2.6, H = 1.65;
     const tex = loader.load(`assets/projects/${name}.webp`, t => {
@@ -175,6 +175,41 @@ function start() {
     const target = x < 0 ? .7 : -.7;
     animated.push({ update: (u, t) => { const cz = camera.position.z; const near = clamp(1 - Math.abs(cz - 6 - z) / 7); g.rotation.y = target * (1 - near * .75); g.position.y = 2.2 + Math.sin(t + i) * .05; } });
   });
+
+  // ── 03 · DGA transformation: a service page rebuilt from the national library ─
+  {
+    const GREEN = DARK ? 0x4cc38a : 0x1b8354;
+    const lib = face(station(2.2, 2.3, -40.5), 1);
+    lib.add(fill(2.4, 2.4, PAPER)); lib.add(ink([rect(2.4, 2.4)], INK, 2));
+    const tiles = [];
+    for (let r = 0; r < 3; r++) for (let col = 0; col < 3; col++) {
+      const t = new THREE.Group(); const x = -.75 + col * .75, y = .7 - r * .7;
+      t.add(ink([rect(.55, .5, x, y)], (r + col) % 3 ? INK : GREEN, 1.6));
+      if ((r + col) % 2 === 0) { const f = fill(.3, .08, GREEN); f.position.set(x, y - .1, .01); t.add(f); }
+      lib.add(t); tiles.push(t);
+    }
+    const page = face(station(-2.2, 2.3, -44), -1);
+    page.add(fill(2.5, 3.1, PAPER)); page.add(ink([rect(2.5, 3.1)], INK, 2));
+    const parts = [];
+    const add = (obj, x, y) => { obj.userData.home = V(x, y, .02); obj.userData.from = V(4 + Math.random() * 1.5, (Math.random() - .5) * 2, 2 + Math.random()); parts.push(obj); page.add(obj); };
+    const hdr = new THREE.Group(); hdr.add(fill(2.3, .3, GREEN)); add(hdr, 0, 1.3);
+    const nav = new THREE.Group(); nav.add(ink([seg([-1, 0, 0], [-.6, 0, 0]), seg([-.45, 0, 0], [-.05, 0, 0]), seg([.1, 0, 0], [.5, 0, 0])], INK, 1.6)); add(nav, 0, 1.0);
+    const hero = new THREE.Group(); hero.add(ink([rect(2.2, .7), seg([.9, .15, .01], [.1, .15, .01]), seg([.9, -.05, .01], [.4, -.05, .01])], INK, 1.6)); add(hero, 0, .4);
+    [-.75, 0, .75].forEach(x => { const cd = new THREE.Group(); cd.add(ink([rect(.62, .55)], INK, 1.4)); const d = disc(.07, GREEN); d.position.set(.18, .12, .01); cd.add(d); add(cd, x, -.35); });
+    const field = new THREE.Group(); field.add(ink([rect(1.1, .26)], INK, 1.4)); add(field, -.4, -.95);
+    const btn = new THREE.Group(); btn.add(fill(.8, .26, GREEN)); add(btn, .6, -.95);
+    const foot = new THREE.Group(); foot.add(fill(2.3, .18, DARK ? 0x2b3157 : 0x0e1020)); add(foot, 0, -1.38);
+    const a11y = new THREE.Group(); a11y.add(disc(.22, HL));
+    a11y.add(ink([circle(.22, 0, 0, 28, .01), circle(.04, 0, .09, 10, .02), seg([-.1, .02, .02], [.1, .02, .02]), seg([0, .02, .02], [0, -.06, .02]), seg([0, -.06, .02], [-.06, -.15, .02]), seg([0, -.06, .02], [.06, -.15, .02])], 0x0e1020, 1.6));
+    a11y.position.set(1.25, 1.55, .05); page.add(a11y);
+    const u0 = uAtZ(-33), u1 = uAtZ(-39.5);
+    animated.push({ update: (u, t) => {
+      const k = ease(range(u, u0, u1));
+      parts.forEach((p, i) => { p.position.lerpVectors(p.userData.from, p.userData.home, ease(clamp(k * 1.4 - i * .05))); p.visible = u > u0 - .01; });
+      tiles.forEach((tl, i) => tl.scale.setScalar(1 - .25 * Math.sin(clamp(k * 1.4 - i * .05) * Math.PI)));
+      a11y.scale.setScalar(k > .95 ? 1 + Math.sin(t * 3) * .05 : k);
+    } });
+  }
 
   // ── 03 · Work I can't screenshot: frosted glass + NDA stamp ──────────────────
   [[-2.1, -50], [2.1, -51.5], [-2.1, -54], [2.1, -55.5]].forEach(([x, z], i) => {
@@ -200,7 +235,7 @@ function start() {
   // ── AI-assisted: the line splits into agents and re-joins through human review ─
   const agentLines = [];
   {
-    const za = -57.5, zb = -66.5, ua = uAtZ(za), ub = uAtZ(zb);
+    const za = -25.5, zb = -34.5, ua = uAtZ(za), ub = uAtZ(zb);
     const dirs = [0, 1, 2, 3].map(i => { const a = Math.PI / 4 + i * Math.PI / 2; return V(Math.cos(a) * 1.3, Math.sin(a) * .9, 0); });
     dirs.forEach(d => {
       const pts = []; const M = 120;
@@ -211,18 +246,18 @@ function start() {
       animated.push({ update: u => { geo.instanceCount = Math.floor(M * range(u + .02, ua, ub)); } });
     });
     // little agent "heads" that travel each split line
-    const gp = at(-67.2);
-    const gate = station(gp.x, gp.y, -67.2);
+    const gp = at(-35.2);
+    const gate = station(gp.x, gp.y, -35.2);
     gate.add(ink([[[-1.4, -1.2, 0], [-1.4, 1.2, 0], [1.4, 1.2, 0], [1.4, -1.2, 0]]], INK, 3));
     const check = disc(.32, HL); check.position.set(0, 1.2, .01); gate.add(check);
     gate.add(ink([circle(.32, 0, 1.2, 28, .02), [[-.14, 1.2, .03], [-.03, 1.08, .03], [.16, 1.33, .03]]], INK, 2.4));
-    const uGate = uAtZ(-67.2);
+    const uGate = uAtZ(-35.2);
     animated.push({ update: (u, t) => { const pass = range(u, uGate - .01, uGate + .01); check.scale.setScalar(1 + Math.sin(pass * Math.PI) * .5); } });
   }
 
   // ── 04 · How I think: foundations → tokens → components assemble ─────────────
   {
-    const g = face(station(2.1, 2.2, -77), 1);
+    const g = face(station(2.1, 2.2, -86), 1);
     const card = new THREE.Group(); g.add(card);
     card.add(fill(3.1, 3, PAPER)); card.add(ink([rect(3.1, 3)], INK, 2));
     const parts = [];
@@ -233,7 +268,7 @@ function start() {
     const tog = new THREE.Group(); const capsule = []; for (let i = 0; i <= 24; i++) { const a = Math.PI / 2 + i / 24 * Math.PI; capsule.push([-.16 + Math.cos(a) * .17, Math.sin(a) * .17, 0]); } for (let i = 0; i <= 24; i++) { const a = -Math.PI / 2 + i / 24 * Math.PI; capsule.push([.16 + Math.cos(a) * .17, Math.sin(a) * .17, 0]); } capsule.push(capsule[0]);
     tog.add(ink([capsule], INK, 1.6)); const knob = disc(.12, PEN); knob.position.x = -.16; tog.add(knob); add(tog, .75, -.75);
     const arrows = ink([seg([0, .62, .02], [0, .4, .02]), seg([0, -.1, .02], [0, -.42, .02])], PEN, 1.6); card.add(arrows);
-    const u0 = uAtZ(-64), u1 = uAtZ(-70.5);
+    const u0 = uAtZ(-73), u1 = uAtZ(-79.5);
     animated.push({ update: (u, t) => {
       g.visible = u > u0 - .02;
       const k = ease(range(u, u0, u1));
@@ -245,9 +280,9 @@ function start() {
 
   // ── 05 · Passing it on: the line branches to learners; cards sort themselves ─
   {
-    const ub0 = uAtZ(-87), ub1 = uAtZ(-96);
+    
     for (let i = 0; i < 6; i++) {
-      const z0 = -87 - i * 1.5; const p0 = at(z0); const side = i % 2 ? 1 : -1;
+      const z0 = -96 - i * 1.5; const p0 = at(z0); const side = i % 2 ? 1 : -1;
       const end = V(p0.x + side * (2 + (i % 3) * .5), p0.y + (i % 3 - 1) * 1.1, z0 - 2.2);
       const pts = []; const M = 40;
       for (let s = 0; s <= M; s++) { const k = s / M; const c = V().lerpVectors(p0, end, k); c.y += Math.sin(k * Math.PI) * .6; pts.push(c.x, c.y, c.z); }
@@ -259,7 +294,7 @@ function start() {
       const ui = uAtZ(z0);
       animated.push({ update: u => { const k = range(u, ui - .004, ui + .02); geo.instanceCount = Math.floor(M * k); const s = k > .95 ? 1 : 0; head.scale.setScalar(s); ring.scale.setScalar(s); } });
     }
-    const g = face(station(-2.1, 2.2, -95), -1);
+    const g = face(station(-2.1, 2.2, -104), -1);
     const cards = [];
     for (let i = 0; i < 8; i++) {
       const c = new THREE.Group(); c.add(fill(.7, .42, i < 4 ? LILAC : PAPER)); c.add(ink([rect(.7, .42), seg([-.22, .05, .01], [.2, .05, .01]), seg([-.22, -.07, .01], [.08, -.07, .01])], INK, 1.4));
@@ -267,14 +302,13 @@ function start() {
       c.userData.home = V(i < 4 ? -.45 : .45, .75 - (i % 4) * .5, .02); g.add(c); cards.push(c);
     }
     g.add(ink([seg([-.45, 1.15, 0], [-.45, 1.0, 0]), seg([.45, 1.15, 0], [.45, 1.0, 0]), seg([-.85, 1.15, 0], [.85, 1.15, 0])], PEN, 1.6));
-    const u0 = uAtZ(-84), u1 = uAtZ(-89.5);
-    animated.push({ update: () => {} , cards, u0, u1 });
-    animated.push({ update: u => { const k = ease(range(u, u0, u1)); cards.forEach(c => { c.position.lerpVectors(c.userData.from, c.userData.home, k); c.rotation.z = c.userData.rot * (1 - k); }); } });
+    const u0 = uAtZ(-93), u1 = uAtZ(-98.5);
+        animated.push({ update: u => { const k = ease(range(u, u0, u1)); cards.forEach(c => { c.position.lerpVectors(c.userData.from, c.userData.home, k); c.rotation.z = c.userData.rot * (1 - k); }); } });
   }
 
   // ── Finale: the whole line re-forms as a one-line portrait ───────────────────
   // The outline is traced from Sara's own drawing (image pixels, left 700px of 1300×867).
-  const FACE_Z = -128, FACE_Y = ART_Y;
+  const FACE_Z = -138, FACE_Y = ART_Y;
   const facePath = document.getElementById('face-path');
   const total = facePath.getTotalLength();
   // Sample densely, drop the artificial walls (right edge / table), keep the longest open run.

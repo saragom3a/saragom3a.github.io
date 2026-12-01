@@ -5,7 +5,7 @@ body.journey{background:var(--paper);overflow-x:hidden}
 .j-classic{font-size:13px;border-bottom:1px solid;padding-bottom:3px}
 .j-header #language{border:1px solid var(--line);border-radius:30px;background:var(--paper);padding:9px 14px;font-size:12px}
 #stage{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0}
-.j-scroll{height:1500vh}
+.j-scroll{height:1700vh}
 .j-progress{position:fixed;left:0;right:0;bottom:0;height:3px;z-index:5;background:transparent}
 .j-progress i{display:block;height:100%;width:100%;background:var(--pen);transform-origin:0 50%;transform:scaleX(0)}
 html[dir=rtl] .j-progress i{transform-origin:100% 50%}
