@@ -508,3 +508,17 @@ html[lang=ar] .dga-stats-label{letter-spacing:0;text-transform:none;font-size:14
 @media(max-width:760px){.design-gallery{--columns:2}.gallery-preview{height:170px}}
 html[lang=ar] .design-gallery .project-caption h3{font-size:17px;line-height:1.6}
 
+
+/* ── Heading hierarchy: 1) section label pill  2) big headline  3) sub-heading with accent bar ── */
+.section-top>.eyebrow,section:not(.hero)>.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:700;letter-spacing:1.4px;line-height:1.2;color:var(--pen);background:#f1ecf9;border:1px solid #ddd3f0;border-radius:999px;padding:10px 20px 10px 16px}
+.section-top>.eyebrow::before,section:not(.hero)>.eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+html[lang=ar] .section-top>.eyebrow,html[lang=ar] section:not(.hero)>.eyebrow{font-size:18px;letter-spacing:0;padding:9px 16px 9px 22px}
+.section-top{align-items:center}
+.section-top+h2,section:not(.hero)>.eyebrow+h2,section:not(.hero)>.eyebrow+.systems-layout h2{margin-top:22px}
+.story .section-top>.eyebrow{color:#fff;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32)}
+.story .section-top>.eyebrow::before{background:var(--hl)}
+.contact>.eyebrow{color:var(--hl);background:rgba(255,212,0,.1);border-color:rgba(255,212,0,.35)}
+.work-group-title{font-size:clamp(24px,2.4vw,32px);font-weight:600;line-height:1.3;padding-inline-start:14px;border-inline-start:4px solid var(--pen);margin:0 0 10px}
+.work-group-title+p{font-size:15px;color:var(--muted);margin-top:0}
+html[lang=ar] .work-group-title{font-size:clamp(24px,2.4vw,30px)}
+@media(max-width:760px){.section-top>.eyebrow,section:not(.hero)>.eyebrow{font-size:13px;padding:8px 14px}html[lang=ar] .section-top>.eyebrow,html[lang=ar] section:not(.hero)>.eyebrow{font-size:15px}.section-top{flex-wrap:wrap;gap:10px}}

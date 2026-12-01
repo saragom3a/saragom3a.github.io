@@ -157,7 +157,7 @@ function start() {
   }
 
   // ── 02 · Selected work: a corridor of real project screens ────────────────────
-  const shots = ['ninja-01', 'thmanyah-01', 'web-01', 'web-05', 'web-02', 'web-04'];
+  const shots = ['ninja-01', 'thmanyah-cover', 'web-01', 'web-05', 'web-02', 'web-04'];
   shots.forEach((name, i) => {
     const x = i % 2 ? 2.1 : -2.1, z = -60 - i * 3.5;
     const g = station(x, 2.2, z);
