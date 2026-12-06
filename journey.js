@@ -365,19 +365,38 @@ function start() {
   addEventListener('resize', resize); resize();
 
   // Opening shot mirrors the closing shot: drawing beside the headline (desktop) or above it (mobile).
+  // The opening scene is Sara's desk (drawing + laptop): 0–943px of the 1300px drawing.
+  const SCENE_PX = 943, SCENE_W = FW * SCENE_PX / 1300, SCENE_CX = pxAt(SCENE_PX / 2, 0, 0)[0];
   const startShot = () => {
     const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), a = camera.aspect, SIL_H = 9, cy = ART_Y - .2;
-    if (innerWidth < 760) { // drawing in the top ~45% of the screen, headline below
-      const d = Math.max(ART_W / (.9 * 2 * tan * a), SIL_H / (.36 * 2 * tan));
-      const lookY = cy - .2 * 2 * d * tan; // drawing centre sits 26% above screen centre
-      return { pos: V(ART_CX, lookY, d), look: V(ART_CX, lookY, 0) };
+    if (innerWidth < 760) { // scene in the top ~45% of the screen, headline below
+      const d = Math.max(SCENE_W / (.94 * 2 * tan * a), SIL_H / (.36 * 2 * tan));
+      const lookY = cy - .2 * 2 * d * tan; // scene centre sits 26% above screen centre
+      return { pos: V(SCENE_CX, lookY, d), look: V(SCENE_CX, lookY, 0) };
     }
-    // drawing fills the right ~40% of the screen; headline owns the left half
-    const d = Math.max(ART_W / (.38 * 2 * tan * a), SIL_H / (.78 * 2 * tan));
-    const side = document.documentElement.dir === 'rtl' ? 1 : -1; // Arabic: headline right, drawing left
-    const lookX = ART_CX + side * .23 * 2 * d * tan * a; // drawing centre at ~73% (or 27%) of the width
+    // scene fills the right ~48% of the screen; headline owns the left half
+    const d = Math.max(SCENE_W / (.48 * 2 * tan * a), SIL_H / (.78 * 2 * tan));
+    const side = document.documentElement.dir === 'rtl' ? 1 : -1; // Arabic: headline right, scene left
+    const lookX = SCENE_CX + side * .22 * 2 * d * tan * a; // scene centre at ~72% (or 28%) of the width
     return { pos: V(lookX, cy, d), look: V(lookX, cy, 0) };
   };
+  // The opening drawing is an HTML layer (Sara's desk scene, as on the classic site),
+  // laid exactly over where the 3D drawing would be.
+  const htmlArt = document.querySelector('.j-art');
+  const artInner = htmlArt && htmlArt.querySelector('.character-art');
+  const cornerA = V(), cornerB = V();
+  function placeHtmlArt(opacity) {
+    if (!htmlArt) return;
+    const on = opacity > .02;
+    document.body.classList.toggle('j-art-on', on);
+    if (!on) return;
+    cornerA.set(pxAt(0, 0, 0)[0], ART_Y + FH / 2, startArt.position.z).project(camera);
+    cornerB.set(pxAt(1300, 0, 0)[0], ART_Y - FH / 2, startArt.position.z).project(camera);
+    const left = (cornerA.x + 1) / 2 * innerWidth, top = (1 - cornerA.y) / 2 * innerHeight;
+    const width = (cornerB.x - cornerA.x) / 2 * innerWidth, height = (cornerA.y - cornerB.y) / 2 * innerHeight;
+    htmlArt.style.cssText = `left:${left.toFixed(1)}px;top:${top.toFixed(1)}px;width:${(width * SCENE_PX / 1300).toFixed(1)}px;height:${height.toFixed(1)}px;opacity:${opacity.toFixed(3)}`;
+    artInner.style.width = width.toFixed(1) + 'px';
+  }
   function travelCam(u) {
     const p = curve.getPointAt(u); const tan = curve.getTangentAt(u); tan.y = 0; tan.normalize();
     const pos = p.clone().addScaledVector(tan, -3.2); pos.y = Math.max(p.y + .9, .9);
@@ -398,7 +417,8 @@ function start() {
     const u = range(P, INTRO, TRAVEL_END);
     const tc = travelCam(u);
     const kf = ease(range(P, TRAVEL_END, .94));
-    startArt.material.opacity = 1 - range(P, .004, .045); startArt.visible = startArt.material.opacity > 0;
+    const artOpacity = 1 - range(P, .004, .045);
+    if (htmlArt) { startArt.visible = false; } else { startArt.material.opacity = artOpacity; startArt.visible = artOpacity > 0; }
     if (P < INTRO) {
       const sh = startShot();
       camera.position.lerpVectors(sh.pos, tc.pos, ki);
@@ -430,6 +450,8 @@ function start() {
     // gentle hand-held drift
     camera.position.x += Math.sin(t * .5) * .04; camera.position.y += Math.cos(t * .4) * .03;
     camera.lookAt(tmpLook);
+    camera.updateMatrixWorld();
+    placeHtmlArt(artOpacity);
 
     animated.forEach(a => a.update(u, t));
 

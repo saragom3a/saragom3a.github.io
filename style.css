@@ -546,3 +546,158 @@ html[lang=ar] .cert-kind{letter-spacing:0;font-size:12px}
 @media(max-width:900px){.cert-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.cert-grid{grid-template-columns:1fr}}
 .cert-img{display:block;width:calc(100% + 40px);margin:-18px -20px 6px;height:auto;aspect-ratio:1920/1408;object-fit:cover;border-radius:10px 10px 0 0;border-bottom:1px solid var(--line);background:var(--paper-2)}
+
+/* 02 · How I lead */
+.lead{border-top:1px solid var(--line)}
+.lead-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:40px}
+.lead-card{border:1.5px solid var(--ink);background:var(--paper);padding:28px 30px;box-shadow:8px 8px 0 #0e102012;display:flex;flex-direction:column;gap:6px}
+.lead-kind{align-self:flex-start;font-size:11px;letter-spacing:1.4px;font-weight:700;color:var(--pen);background:var(--paper-2);border-radius:20px;padding:4px 12px}
+.lead-card h3{margin:12px 0 4px;font-size:22px}
+.lead-card p{margin:0;font-size:14px;line-height:1.8}
+html[lang=ar] .lead-kind{letter-spacing:0;font-size:13px}
+html[lang=ar] .lead-card p{font-size:16px;line-height:2}
+@media(max-width:760px){.lead-grid{grid-template-columns:1fr}.lead-card{padding:22px}}
+.lead-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.lead-card{padding:22px 22px 24px;gap:4px;position:relative}
+.lead-n{position:absolute;top:16px;inset-inline-end:18px;font-size:13px;font-weight:700;color:var(--line)}
+.lead-card h3{font-size:19px;line-height:1.35;margin:14px 0 6px}
+.lead-card p{font-size:13.5px;line-height:1.65}
+html[lang=ar] .lead-card p{font-size:15px;line-height:1.8}
+@media(max-width:1100px){.lead-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.lead-grid{grid-template-columns:1fr}}
+
+/* ===== Modern, rounded cards and buttons (site-wide) ===== */
+:root{--r-card:20px;--r-inner:14px;--r-pill:999px;--shadow-soft:0 1px 2px #0e10200d,0 10px 28px -14px #0e102033;--shadow-lift:0 2px 4px #0e10200f,0 22px 44px -20px #4b3a7852}
+/* Cards */
+.pw-card,.lead-card,.talk-card,.pc-panel,.system-art,.cert,.teach-points li,.systems-layout{border-radius:var(--r-card)}
+.pw-card,.lead-card,.talk-card,.pc-panel,.cert,.teach-points li{border:1px solid var(--line);background:var(--paper);box-shadow:var(--shadow-soft);transform:none;rotate:none;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.pw-card:hover,.lead-card:hover,.talk-card:hover,.cert:hover{transform:translateY(-4px);box-shadow:var(--shadow-lift);border-color:#cfc6e6}
+.pc-panel:hover{transform:none}
+.talk-card:before,.pc-panel:before,.pc-panel:after{content:none}
+.talk-card{padding:26px 24px}
+.pc-panel{padding:30px 28px}
+.system-art,.systems .system-art{transform:none;rotate:none;border:1px solid var(--line);box-shadow:var(--shadow-soft)}
+.cert{overflow:hidden}
+.cert-img{border-radius:var(--r-card) var(--r-card) 0 0}
+.pw-visual,.gallery-preview,.dga-stat,.pw-stats>div,.pattern{border-radius:var(--r-inner)}
+.pw-visual{overflow:hidden}
+.mockup{border-radius:var(--r-card);border-color:var(--line)}
+.browser{border-radius:12px;overflow:hidden}
+.lead-kind,.pw-tag,.cert-topic{border-radius:var(--r-pill)}
+/* Buttons */
+.button{border-radius:var(--r-pill);gap:14px;padding:15px 26px;font-weight:600;box-shadow:0 6px 18px -8px #1b2a4a80;transition:background .25s,transform .25s,box-shadow .25s}
+.button:hover{transform:translateY(-2px);box-shadow:0 12px 26px -10px #4b3a78a6}
+.button span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#ffffff22}
+.gallery-controls button{border-radius:50%;transition:background .25s,color .25s,transform .25s}
+.gallery-controls button:hover{transform:translateY(-2px)}
+#motion,#language{border-radius:var(--r-pill)}
+.round-arrow{transition:background .25s,color .25s,transform .25s}
+.project:hover .round-arrow{background:var(--navy);color:var(--paper);border-color:var(--navy);transform:rotate(-8deg)}
+@media(max-width:760px){.pw-card{box-shadow:var(--shadow-soft)}}
+@media(prefers-reduced-motion:reduce){.pw-card,.lead-card,.talk-card,.cert,.button{transition:none}.pw-card:hover,.lead-card:hover,.talk-card:hover,.cert:hover,.button:hover{transform:none}}
+.pw-patterns-list li{border-radius:var(--r-inner);background:var(--paper-2);border-color:transparent;padding:12px 14px}
+.pw-steps li{border-radius:12px}
+.re-process{border:0;gap:10px}
+.re-process li,.re-process li:first-child{border:1px solid var(--line);border-radius:var(--r-inner);padding:16px;background:var(--paper)}
+
+/* Faster hover motion */
+.pw-card,.lead-card,.talk-card,.pc-panel,.cert,.teach-points li{transition:transform .16s ease-out,box-shadow .16s ease-out,border-color .16s ease-out}
+.button,.gallery-controls button,.round-arrow,.social-icon{transition:background .14s ease-out,color .14s ease-out,border-color .14s ease-out,transform .14s ease-out,box-shadow .14s ease-out}
+
+/* Text links: colour shift + underline that sweeps in */
+.text-link,.company-link,.talk-card-link,.cert-verify,.email,.contact-links a,nav a{position:relative;transition:color .14s ease-out,border-color .14s ease-out}
+.text-link::after,.company-link::after,.talk-card-link::after,.cert-verify::after,.email::after,.contact-links a::after,nav a:not([aria-current=true])::after{content:'';position:absolute;inset-inline:0;bottom:-1px;height:2px;border-radius:2px;background:currentColor;transform:scaleX(0);transform-origin:var(--sweep-from,left);transition:transform .16s ease-out}
+html[dir=rtl]{--sweep-from:right}
+nav a:not([aria-current=true])::after{bottom:4px}
+.text-link:hover,.company-link:hover,.talk-card-link:hover,.talk-card:hover .talk-card-link,nav a:hover{color:var(--pen);border-color:var(--pen)}
+.text-link:hover::after,.company-link:hover::after,.talk-card-link:hover::after,.talk-card:hover .talk-card-link::after,.cert:hover .cert-verify::after,.email:hover::after,.contact-links a:hover::after,nav a:hover::after{transform:scaleX(1)}
+.contact .email:hover,.contact .contact-links a:hover{color:var(--hl)}
+.text-link:focus-visible::after,.company-link:focus-visible::after,nav a:focus-visible::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){.text-link::after,.company-link::after,.talk-card-link::after,.cert-verify::after,.email::after,.contact-links a::after,nav a::after{transition:none}}
+
+/* Colouring-book hero */
+.coloring-layer{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;pointer-events:none}
+.character-motion.is-colorable{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M3 25l2-7L19 4l5 5-14 14z' fill='%23ffd400' stroke='%230e1020' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M3 25l2-7 5 5z' fill='%230e1020'/%3E%3Cpath d='M16 7l5 5' stroke='%230e1020' stroke-width='1.6'/%3E%3C/svg%3E") 3 25,crosshair}
+.coloring-reset{position:relative;z-index:2;margin:-14px auto 8px;display:block;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 16px;font-size:12px;color:var(--muted);box-shadow:var(--shadow-soft);transition:color .14s ease-out,border-color .14s ease-out,transform .14s ease-out}
+.coloring-reset:hover{color:var(--pen);border-color:var(--pen);transform:translateY(-1px)}
+.coloring-reset[hidden]{display:none}
+html[lang=ar] .coloring-reset{font-size:14px}
+.character-motion.is-colorable .tool-badge{cursor:default}
+
+/* Colouring palette beside the drawing */
+.coloring-palette{position:absolute;z-index:3;inset-inline-end:-6px;top:50%;width:132px;display:flex;flex-direction:column;gap:10px;padding:14px 12px;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-soft);text-align:center}
+.cp-hint{margin:0;font-size:11px;line-height:1.45;color:var(--muted)}
+.cp-hint b{display:block;font-size:15px;color:var(--ink);margin-bottom:2px}
+.cp-swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;justify-items:center}
+.cp-swatch{width:24px;height:24px;border-radius:50%;border:2px solid var(--paper);background:var(--swatch);box-shadow:0 0 0 1px #0e102026;padding:0;transition:transform .14s ease-out,box-shadow .14s ease-out}
+.cp-swatch:hover{transform:scale(1.15)}
+.cp-swatch[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink);transform:scale(1.12)}
+.cp-surprise{background:conic-gradient(#ffd400,#ffb8a3,#f7a8c8,#c9b8ef,#a9cdf5,#9fdcc0,#b9e3a0,#ffd400)}
+.cp-reset{border:0;background:none;font-size:11px;color:var(--muted);padding:4px;border-radius:999px;transition:color .14s ease-out}
+.cp-reset:hover:not(:disabled){color:var(--pen)}
+.cp-reset:disabled{opacity:.4;cursor:default}
+html[lang=ar] .cp-hint{font-size:12.5px;line-height:1.6}
+html[lang=ar] .cp-hint b{font-size:17px}
+html[lang=ar] .cp-reset{font-size:13px}
+.portrait{position:relative}
+.coloring-palette{top:auto;bottom:4%}
+@media(max-width:760px){.coloring-palette{position:relative;inset:auto;width:auto;max-width:330px;margin:4px auto 10px;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px}.cp-hint{flex-basis:100%}.cp-swatches{grid-template-columns:repeat(8,1fr)}}
+
+/* Happy dance once the drawing is coloured */
+.is-celebrating .character-art{animation:happy-dance 2.6s cubic-bezier(.3,.7,.3,1) both!important}
+.is-celebrating .eye-blink{animation:happy-eyes 2.6s linear both!important}
+/* Hop with smiling (closed) eyes, then lean in and look down at the new colours. Uses the
+   individual translate/rotate/scale properties because transform is locked elsewhere. */
+@keyframes happy-dance{0%{translate:0 0;rotate:0deg;scale:1}10%{translate:0 -14px;rotate:-3deg}20%{translate:0 0;rotate:2deg}30%{translate:0 -10px;rotate:-2deg}40%{translate:0 0;rotate:1deg}55%,85%{translate:6px 6px;rotate:5deg;scale:1.03}100%{translate:0 0;rotate:0deg;scale:1}}
+@keyframes happy-eyes{0%,44%{opacity:1}46%,100%{opacity:0}}
+.coloring-cheer{position:absolute;z-index:4;top:2%;left:52%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:15px;font-weight:600;padding:10px 18px;border-radius:999px;white-space:nowrap;box-shadow:var(--shadow-lift);animation:cheer-pop 3.8s ease-out both}
+.coloring-cheer.is-swap{animation:cheer-pop 3.8s ease-out both,cheer-bump .35s ease-out}
+@keyframes cheer-bump{0%{scale:.85}60%{scale:1.08}100%{scale:1}}
+.coloring-cheer::after{content:'';position:absolute;bottom:-6px;left:50%;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+@keyframes cheer-pop{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}10%,85%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-6px)}}
+.coloring-spark{position:absolute;z-index:4;left:var(--x);top:var(--y);font-style:normal;font-size:calc(22px * var(--s,1));color:#ffd400;text-shadow:0 0 1px #0e1020;pointer-events:none;animation:spark 1.4s var(--d) ease-out both}
+.coloring-spark:nth-child(3n){color:var(--pen)}.coloring-spark:nth-child(3n+1){color:#f7a8c8}
+@keyframes spark{0%{opacity:0;transform:scale(.2) rotate(0)}30%{opacity:1;transform:scale(1.2) rotate(40deg)}100%{opacity:0;transform:scale(.6) translateY(-24px) rotate(120deg)}}
+@media(prefers-reduced-motion:reduce){.is-celebrating .character-art{animation:none!important}.coloring-spark{display:none}}
+.coloring-palette{inset-inline-end:auto;right:0;bottom:2%}
+.face-coloured .eye-blink path[fill=white]{fill:#f3c7a1}
+@media(max-width:760px){.coloring-palette{right:auto}}
+
+/* Coffee cup on the desk, with rising steam */
+.coffee-cup{position:absolute;left:51.8%;top:82.6%;width:5.9%;overflow:visible;pointer-events:none}
+.coffee-cup .cup-body,.coffee-cup .cup-saucer{transition:fill .2s ease-out}
+.coffee-cup .steam path{stroke-dasharray:34;opacity:0;animation:steam 3.2s ease-in-out infinite}
+.coffee-cup .steam path:nth-child(2){animation-delay:1.05s}
+.coffee-cup .steam path:nth-child(3){animation-delay:2.1s}
+@keyframes steam{0%{opacity:0;stroke-dashoffset:34;transform:translateY(8px)}25%{opacity:.75}60%{opacity:.5;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:-34;transform:translateY(-14px)}}
+.character-motion.offscreen .coffee-cup .steam path{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.coffee-cup .steam path{animation:none;opacity:.6;stroke-dasharray:none}}
+
+/* Icons beside each point */
+.pt-icon{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#f1ecf9;color:var(--pen)}
+.pt-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lead-card .pt-icon{width:44px;height:44px;border-radius:14px;margin-bottom:12px}
+.lead-card .pt-icon svg{width:23px;height:23px}
+.lead-card:hover .pt-icon{background:var(--pen);color:#fff}
+.lead-card .pt-icon{transition:background .14s ease-out,color .14s ease-out}
+li.has-icon{display:flex;gap:12px;align-items:flex-start}
+li.has-icon b{display:block}
+.pw-patterns-list li.has-icon .pt-icon{width:30px;height:30px;border-radius:9px;background:var(--paper)}
+.pw-patterns-list li.has-icon .pt-icon svg{width:17px;height:17px}
+
+/* Mobile palette spacing and Arabic direction */
+@media(max-width:760px){.character-motion .coloring-palette{margin-top:30px}}
+html[dir=rtl] .coloring-palette{direction:rtl}
+/* Desk scene: a laptop in front of Sara, coffee beside it, a plant on the wall behind */
+.scene-plant,.scene-laptop{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.scene-plant{z-index:-1}
+.scene-plant .rib{stroke-width:2}
+.coffee-cup{left:12%;top:84%;width:8%}
+.scene-plant [data-paint]{pointer-events:visiblePainted;transition:fill .2s ease-out}
+.scene-plant .rib{pointer-events:none}
+.scene-laptop [data-paint]{pointer-events:visiblePainted;transition:fill .2s ease-out}
+/* Floating focus badges: clearer to read */
+.portrait .tool-badge{font-size:13px;font-weight:600;color:var(--ink);padding:10px 15px;border:1.5px solid #c9b8ef;background:#fff;box-shadow:0 6px 16px #2b1f5a1f;z-index:1}
+.portrait .tool-badge img{width:22px;height:22px}
+html[lang=ar] .portrait .tool-badge{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;font-size:14px}
+@media(max-width:760px){.portrait .tool-badge{font-size:11px;padding:7px 10px}html[lang=ar] .portrait .tool-badge{font-size:12px}.portrait .tool-badge img{width:18px;height:18px}}
