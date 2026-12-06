@@ -158,3 +158,115 @@ function markCurrentSection() {
 }
 addEventListener('scroll', markCurrentSection, { passive: true });
 markCurrentSection();
+
+// A second run makes the last certificate flow directly into the first one.
+function startCertificateStrip(strip) {
+  const run = strip.querySelector('.cert-run');
+  const copy = run.cloneNode(true);
+  copy.setAttribute('aria-hidden', 'true');
+  copy.querySelectorAll('[id]').forEach(card => card.removeAttribute('id'));
+  copy.querySelectorAll('a').forEach(link => { link.tabIndex = -1; });
+  strip.append(copy);
+
+  let runWidth = 0;
+  let visible = false;
+  let hovering = false;
+  let gesture = null;
+  let didDrag = false;
+  let settling = false;
+  let settleTimer;
+  let frame = 0;
+  let lastTime = 0;
+  let offset = 0;
+  let direction = 1;
+  const pixelsPerSecond = 32;
+
+  function advance(time) {
+    const actual = Math.abs(strip.scrollLeft);
+    if (Math.abs(actual - offset) > 1) offset = actual;
+    if (lastTime) offset = (offset + Math.min(time - lastTime, 50) * pixelsPerSecond / 1000) % runWidth;
+    strip.scrollLeft = direction * offset;
+    lastTime = time;
+    frame = requestAnimationFrame(advance);
+  }
+
+  function sync() {
+    cancelAnimationFrame(frame);
+    lastTime = 0;
+    const looping = !reduced.matches && runWidth > strip.clientWidth;
+    strip.classList.toggle('is-looping', looping && !paused);
+    if (!looping || paused || !visible || document.hidden || hovering || gesture ||
+        settling || strip.matches(':focus-visible') || strip.querySelector(':focus-visible')) return;
+    direction = document.documentElement.dir === 'rtl' ? -1 : 1;
+    offset = Math.abs(strip.scrollLeft) % runWidth;
+    frame = requestAnimationFrame(advance);
+  }
+
+  function waitForManualScroll() {
+    settling = true;
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(() => { settling = false; sync(); }, 220);
+    sync();
+  }
+
+  new ResizeObserver(() => { runWidth = run.getBoundingClientRect().width; sync(); }).observe(run);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(strip);
+  document.addEventListener('visibilitychange', sync);
+  document.addEventListener('languagechange', sync);
+  motionButton.addEventListener('click', sync);
+  reduced.addEventListener('change', sync);
+  strip.addEventListener('focusin', sync);
+  strip.addEventListener('focusout', () => queueMicrotask(sync));
+  strip.addEventListener('pointerenter', event => { hovering = event.pointerType === 'mouse'; sync(); });
+  strip.addEventListener('pointerleave', () => { hovering = false; sync(); });
+  strip.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    didDrag = false;
+    gesture = { id: event.pointerId, x: event.clientX, scroll: strip.scrollLeft };
+    strip.classList.toggle('is-grabbing', event.pointerType === 'mouse');
+    sync();
+  });
+
+  // Leave taps and native touch scrolling alone. Capture a mouse drag only after it moves.
+  window.addEventListener('pointermove', event => {
+    if (event.pointerId !== gesture?.id || event.pointerType !== 'mouse') return;
+    const distance = event.clientX - gesture.x;
+    if (!didDrag) {
+      if (Math.abs(distance) < 5) return;
+      didDrag = true;
+      strip.setPointerCapture(event.pointerId);
+    }
+    const target = gesture.scroll - distance;
+    if (runWidth > strip.clientWidth && !reduced.matches) {
+      const sign = document.documentElement.dir === 'rtl' ? -1 : 1;
+      const position = ((sign * target) % runWidth + runWidth) % runWidth;
+      strip.scrollLeft = sign * position;
+    } else {
+      strip.scrollLeft = target;
+    }
+  });
+
+  function release(event) {
+    if (!gesture || (event.type !== 'blur' && event.pointerId !== gesture.id)) return;
+    const id = gesture.id;
+    gesture = null;
+    if (strip.hasPointerCapture(id)) strip.releasePointerCapture(id);
+    strip.classList.remove('is-grabbing');
+    waitForManualScroll();
+  }
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+  window.addEventListener('blur', release);
+  strip.addEventListener('lostpointercapture', release);
+  strip.addEventListener('dragstart', event => event.preventDefault());
+  strip.addEventListener('click', event => {
+    if (!didDrag || event.detail === 0) return;
+    event.preventDefault();
+    event.stopPropagation();
+    didDrag = false;
+  }, true);
+  strip.addEventListener('wheel', waitForManualScroll, {passive: true});
+  strip.addEventListener('scroll', () => { if (settling) waitForManualScroll(); }, {passive: true});
+}
+
+startCertificateStrip(document.querySelector('.cert-strip'));

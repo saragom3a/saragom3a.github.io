@@ -539,7 +539,65 @@ html[dir=rtl] .handnote{font-style:normal;font-weight:500}
 /* Certificates (learning) before teaching */
 .certs{max-width:1080px;margin:46px auto 0;text-align:start}
 .certs>p{font-size:15px;color:var(--muted);margin:0 0 22px;max-width:none}
-.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+#certificates { scroll-margin-top: 16px; }
+.cert-strip {
+  --cert-gap: 16px;
+  --cert-width: clamp(220px, 22vw, 268px);
+  display: flex;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-behavior: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #c7bed8 transparent;
+  padding: 9px 3px 13px;
+}
+.cert-strip, .cert-strip a { cursor: grab; }
+.cert-strip.is-grabbing, .cert-strip.is-grabbing a { cursor: grabbing; user-select: none; }
+.cert-strip:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.cert-run { display: flex; flex: none; gap: var(--cert-gap); padding-inline-end: var(--cert-gap); }
+.cert-strip .cert {
+  flex: 0 0 var(--cert-width);
+  width: var(--cert-width);
+  padding: 12px;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: none;
+  background: var(--paper);
+  gap: 7px;
+}
+.cert-strip .cert-img, .cert-strip .cert-cover {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.65;
+  object-fit: contain;
+  margin: 0 0 5px;
+  padding: 5px;
+  background: #f6f3fa;
+  border: 0;
+  border-radius: 7px;
+}
+.cert-strip .cert-cover { color: var(--pen); background: var(--paper-2); }
+.cert-cover svg { width: 85%; height: 80%; }
+.cert-strip .cert h4 { font-size: 16px; line-height: 1.45; }
+.cert-strip .cert-kind { font-size: 12px; }
+.cert-strip .cert-topic { color: var(--pen); }
+.cert-strip .cert:focus-visible { outline: 2px solid var(--pen); outline-offset: -2px; }
+.cert-strip article.cert:hover { transform: none; }
+.cert-strip.is-looping { scrollbar-width: none; }
+.cert-strip.is-looping::-webkit-scrollbar { display: none; }
+@media (max-width: 600px) {
+  .cert-strip { --cert-width: min(73vw, 250px); --cert-gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .cert-run[aria-hidden="true"] { display: none; }
+}
+@media print {
+  .cert-strip { display: block; overflow: visible; }
+  .cert-run { flex-wrap: wrap; }
+}
 .cert{display:flex;flex-direction:column;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 20px;transition:border-color .2s,transform .2s,box-shadow .2s}
 .cert:hover{border-color:var(--pen);transform:translateY(-3px);box-shadow:0 12px 28px #4b3a7822}
 .cert-kind{font-size:11px;letter-spacing:1.4px;font-weight:700;color:var(--pen)}
@@ -551,8 +609,6 @@ html[dir=rtl] .handnote{font-style:normal;font-weight:500}
 .cert-more a,.hero-copy .intro a{text-decoration:underline;text-underline-offset:.18em}
 .teach-title{max-width:1080px;margin:56px auto 0;text-align:start}
 html[lang=ar] .cert-kind{letter-spacing:0;font-size:12px}
-@media(max-width:900px){.cert-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.cert-grid{grid-template-columns:1fr}}
 .cert-img{display:block;width:calc(100% + 40px);margin:-18px -20px 6px;height:auto;aspect-ratio:1920/1408;object-fit:cover;border-radius:10px 10px 0 0;border-bottom:1px solid var(--line);background:var(--paper-2)}
 
 /* 02 · How I lead */
