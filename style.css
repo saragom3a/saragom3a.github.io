@@ -701,3 +701,71 @@ html[dir=rtl] .coloring-palette{direction:rtl}
 .portrait .tool-badge img{width:22px;height:22px}
 html[lang=ar] .portrait .tool-badge{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;font-size:14px}
 @media(max-width:760px){.portrait .tool-badge{font-size:11px;padding:7px 10px}html[lang=ar] .portrait .tool-badge{font-size:12px}.portrait .tool-badge img{width:18px;height:18px}}
+
+/* ==========================================================================
+   Design refresh v2 — one type scale, readable links, brand hovers, feature cards
+   Scale: H1 84 · H2 62 · sub-section 32 · card title 20 · lead 17 · body 15.5 · link 15 · label 11.5
+   ========================================================================== */
+:root{--fs-lead:17px;--fs-body:15.5px;--fs-link:15px;--fs-label:11.5px;--fs-card:20px}
+nav{font-size:14px}
+.intro,.section-intro,.work-group>p,.talks>p,.lead .section-intro,.teaching>p{font-size:var(--fs-lead);line-height:1.75}
+.work-group-title{font-size:clamp(26px,2.4vw,32px)}
+
+/* Text links: same size as body text, a clear weight, purple on hover */
+.text-link,html[lang=ar] .text-link{font-size:var(--fs-link);font-weight:600;letter-spacing:0;color:var(--ink)}
+.hero .text-link{font-size:var(--fs-link)}
+.button,html[lang=ar] .button{font-size:var(--fs-link)}
+.talk-card-link,.cert-verify,html[lang=ar] .talk-card-link,html[lang=ar] .cert-verify{font-size:14.5px;font-weight:600;color:var(--pen)}
+.contact-links,html[lang=ar] .contact-links{font-size:var(--fs-link)}
+html[lang=ar] .text-link,html[lang=ar] .button,html[lang=ar] .contact-links{font-size:16px}
+
+/* Social icons take their own brand colour on hover */
+.social-icon[href*="linkedin"]:hover{background:#0a66c2;border-color:#0a66c2;color:#fff;box-shadow:0 8px 20px -8px #0a66c2}
+.social-icon[href*="wa.me"]:hover{background:#25d366;border-color:#25d366;color:#fff;box-shadow:0 8px 20px -8px #25d366}
+.contact-links a[href*="linkedin"]:hover{color:#4aa3ff}
+.contact-links a[href*="wa.me"]:hover{color:#25d366}
+.contact .email:hover{color:#ea4335}
+
+/* Feature cards: a tinted head with the icon and a big number, then label → title → text → link */
+.lead-card,.talk-card,.teach-points li{--tint:#ece5fb;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:116px 24px 24px;border:1px solid #e8e4f0;border-radius:22px;background:#fff;box-shadow:0 1px 2px #0e10200a,0 14px 30px -20px #2b1f5a59;text-align:start;transform:none;rotate:none;transition:transform .16s ease-out,box-shadow .16s ease-out,border-color .16s ease-out}
+.lead-card:nth-child(4n+1),.talk-card:nth-child(4n+1),.teach-points li:nth-child(4n+1){--tint:#fff1b8}
+.lead-card:nth-child(4n+2),.talk-card:nth-child(4n+2),.teach-points li:nth-child(4n+2){--tint:#ece5fb}
+.lead-card:nth-child(4n+3),.talk-card:nth-child(4n+3),.teach-points li:nth-child(4n+3){--tint:#d6f1e3}
+.lead-card:nth-child(4n+4),.talk-card:nth-child(4n+4),.teach-points li:nth-child(4n+4){--tint:#ffe2d8}
+.lead-card::before,.talk-card::before,.teach-points li::before{content:'';position:absolute;inset:0 0 auto 0;height:90px;margin:0;border-radius:0;background:radial-gradient(#ffffffa6 1.2px,transparent 1.4px) 0 0/14px 14px,var(--tint);box-shadow:none;top:0;left:0;width:auto;z-index:0}
+.lead-card:hover,.talk-card:hover,.teach-points li:hover{transform:translateY(-4px);border-color:#cfc3ec;box-shadow:0 1px 2px #0e10200a,0 22px 40px -22px #2b1f5a80}
+/* the icon tile */
+.lead-card .pt-icon,.talk-card .talk-icon,.teach-points li .pt-icon{position:absolute;top:22px;inset-inline-start:24px;z-index:1;width:54px;height:54px;margin:0;border:0;border-radius:16px;background:#fff;color:var(--pen);display:grid;place-items:center;box-shadow:0 8px 18px -8px #2b1f5a73;transition:background .16s ease-out,color .16s ease-out,transform .16s ease-out}
+.lead-card .pt-icon svg,.teach-points li .pt-icon svg{width:26px;height:26px}
+.talk-card .talk-icon svg{width:28px;height:28px;stroke:currentColor}
+.lead-card:hover .pt-icon,.talk-card:hover .talk-icon,.teach-points li:hover .pt-icon{background:var(--pen);color:#fff;transform:rotate(-6deg)}
+/* the big number */
+.lead-card .lead-n,.talk-card::after,.teach-points li::after{position:absolute;top:8px;inset-inline-end:20px;z-index:1;font:italic 500 58px/1 'Playfair Display',Georgia,serif;color:#4b3a7840;letter-spacing:-1px;transition:color .16s ease-out}
+.talk-grid{counter-reset:talk}.talk-card{counter-increment:talk}.talk-card::after{content:'0' counter(talk)}
+.teach-points{counter-reset:teach}.teach-points li{counter-increment:teach}.teach-points li::after{content:'0' counter(teach)}
+.lead-card:hover .lead-n,.talk-card:hover::after,.teach-points li:hover::after{color:#4b3a7899}
+/* label → title → text → link */
+.lead-card .lead-kind,.talk-card .talk-card-n{position:relative;z-index:1;align-self:flex-start;background:none;padding:0;border-radius:0;font-size:var(--fs-label);font-weight:700;letter-spacing:1.4px;color:var(--pen);text-transform:uppercase}
+html[lang=ar] .lead-card .lead-kind,html[lang=ar] .talk-card .talk-card-n{letter-spacing:0;font-size:13px}
+.lead-card h3,.talk-card h4,.teach-points li b{position:relative;z-index:1;margin:2px 0 0;font-size:var(--fs-card);font-weight:600;line-height:1.35;letter-spacing:-.3px;color:var(--ink)}
+.lead-card p,.talk-card p,.teach-points li>span{position:relative;z-index:1;margin:0;font-size:var(--fs-body);line-height:1.7;color:var(--muted)}
+html[lang=ar] .lead-card p,html[lang=ar] .talk-card p,html[lang=ar] .teach-points li>span{font-size:16px;line-height:1.9}
+.teach-points li b{display:block;margin-bottom:6px}
+.talk-card p{flex:1}
+.talk-card .talk-card-link{position:relative;z-index:1;align-self:flex-start;margin-top:10px;padding:8px 0 2px;border:0;display:inline-flex;align-items:center;gap:8px}
+.teach-points{gap:18px;max-width:1040px}
+.teach-points li{font-size:var(--fs-body);color:var(--muted)}
+@media(min-width:761px){.teach-points{grid-template-columns:repeat(3,1fr)}}
+.lead-grid{gap:18px}
+
+/* Certificates: same rhythm (label → title → topic → link) */
+.cert h4{font-size:18px;line-height:1.4}
+.cert-kind{font-size:var(--fs-label);letter-spacing:1.4px}
+html[lang=ar] .cert-kind{letter-spacing:0;font-size:13px}
+
+/* DGA conversion steps read as numbered steps */
+.re-process li,.re-process li:first-child{display:flex;flex-direction:column;gap:10px;padding:18px;background:#faf8fd;border:1px solid #ece7f5;font-size:var(--fs-body);line-height:1.55;color:var(--ink)}
+.re-process b{display:grid;place-items:center;width:34px;height:34px;margin:0;border-radius:50%;background:var(--pen);color:#fff;font-size:13px;font-weight:700;letter-spacing:0}
+/* v2 fixes: teaching intro aligns with its title */
+.teaching .teach-title+p{max-width:720px;margin:14px max(0px,calc((100% - 1080px)/2)) 0;text-align:start}
+.teach-points{max-width:1080px}

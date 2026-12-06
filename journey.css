@@ -92,3 +92,21 @@ body.j-art-on .j-art.character-motion{visibility:visible}
 .j-art .character-art img{display:block;width:100%;height:auto;max-width:none}
 .j-art .coffee-cup{left:12%;top:84%;width:8%}
 body.j-static .j-art{display:none}
+/* Design refresh v2 — mirrors the classic site's type scale, card tints and brand hovers */
+.cap .year{font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:var(--pen)}
+.cap p{font-size:16px;line-height:1.7}
+html[lang=ar] .cap p{font-size:17px;line-height:1.9}
+.cap .text-link{font-size:15px;font-weight:600;color:var(--pen)}
+html[lang=ar] .cap .text-link{font-size:16px}
+.j-chips{gap:8px;margin:14px 0 6px}
+.j-chips span{--tint:#ece5fb;position:relative;font-size:13px;font-weight:500;border:1px solid color-mix(in srgb,var(--tint) 60%,#4b3a78 12%);background:var(--tint);border-radius:12px;padding:7px 12px 7px 26px;color:var(--ink)}
+.j-chips span::before{content:'';position:absolute;inset-inline-start:11px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--pen)}
+html[dir=rtl] .j-chips span{padding:7px 26px 7px 12px}
+.j-chips span:nth-child(4n+1){--tint:#fff1b8}
+.j-chips span:nth-child(4n+2){--tint:#ece5fb}
+.j-chips span:nth-child(4n+3){--tint:#d6f1e3}
+.j-chips span:nth-child(4n+4){--tint:#ffe2d8}
+html[lang=ar] .j-chips span{font-size:14px}
+.j-btn[href*="wa.me"]:hover,.j-btn[href*="wa.me"]:focus-visible{background:#25d366;border-color:#25d366;color:#fff}
+.j-btn[href*="linkedin"]:hover,.j-btn[href*="linkedin"]:focus-visible{background:#0a66c2;border-color:#0a66c2;color:#fff}
+.j-btn.is-primary[href^="mailto"]:hover,.j-btn.is-primary[href^="mailto"]:focus-visible{background:#ea4335;border-color:#ea4335;color:#fff}
