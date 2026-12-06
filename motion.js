@@ -70,7 +70,6 @@
           .from(card.querySelectorAll('.pw-body dt, .pw-body dd, .pw-split > div'), { y: 12, opacity: 0, stagger: .04, duration: .5 }, '-=1')
           .from(card.querySelectorAll('.nda-stamp'), { scale: 2.4, opacity: 0, rotate: -40, duration: .5, ease: 'back.out(3)' }, '-=.3');
       });
-      gsap.from('.pw-cta > *', { y: 20, opacity: 0, stagger: .1, duration: .7, ease, scrollTrigger: { trigger: '.pw-cta', start: 'top 88%' } });
 
       // How I think
       gsap.from('.tags span', { opacity: 0, y: 12, stagger: .05, duration: .5, ease, scrollTrigger: { trigger: '.tags', start: 'top 90%' } });
