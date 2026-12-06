@@ -110,3 +110,10 @@ html[lang=ar] .j-chips span{font-size:14px}
 .j-btn[href*="wa.me"]:hover,.j-btn[href*="wa.me"]:focus-visible{background:#25d366;border-color:#25d366;color:#fff}
 .j-btn[href*="linkedin"]:hover,.j-btn[href*="linkedin"]:focus-visible{background:#0a66c2;border-color:#0a66c2;color:#fff}
 .j-btn.is-primary[href^="mailto"]:hover,.j-btn.is-primary[href^="mailto"]:focus-visible{background:#ea4335;border-color:#ea4335;color:#fff}
+/* Story captions: date badge + tag chips, as on the classic site */
+.cap .year{display:inline-flex;align-items:center;gap:7px;padding:5px 13px;border-radius:999px;background:var(--pen);color:#fff;font:700 15px/1.2 'DM Sans',Arial,sans-serif;letter-spacing:.4px}
+.cap .year::before{content:'';width:7px;height:7px;border-radius:50%;background:#ffd400;flex:none}
+.j-tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:10px 0 0}
+.j-tags li{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border:1px solid #4b3a7838;border-radius:999px;background:#ece5fb;color:var(--ink);font-size:12.5px;font-weight:500;line-height:1.3}
+.j-tags li::before{content:'#';color:var(--pen);font-weight:700}
+html[lang=ar] .j-tags li{font-size:13.5px}
